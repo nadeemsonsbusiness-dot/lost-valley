@@ -1,0 +1,672 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102A25">
+  <link rel="manifest" href="manifest.json">
+  <title>LOST VALLEY — The Adventure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ENTRY SCREEN -->
+<section id="entryScreen" class="screen active">
+  <div class="entry-content">
+
+    <img
+      src="images/lost-valley-logo.png"
+      class="main-game-logo"
+      alt="LOST VALLEY THE ADVENTURE"
+    >
+
+    <div class="brand-name">NADEEM &amp; SONS</div>
+
+    <button id="enterGameBtn" class="primary-btn" type="button">
+      ENTER
+    </button>
+
+  </div>
+</section>
+
+<!-- HOME SCREEN -->
+<section id="homeScreen" class="screen">
+
+  <header class="home-header">
+    <div class="brand-small">
+  <img
+    src="images/lost-valley-logo.png"
+    alt="LOST VALLEY"
+    class="home-game-logo"
+  >
+    </div>
+    <div class="currency-display">
+      <span>🪙</span>
+      <span id="homeCoins">0</span>
+    </div>
+  </header>
+
+  <main class="home-content">
+
+    <div class="home-title">
+      <p>WELCOME TO</p>
+      <h1>LOST VALLEY</h1>
+      <span>THE ADVENTURE BEGINS</span>
+    </div>
+
+    <div class="home-menu">
+      <button id="playBtn" class="menu-btn primary-btn" type="button">
+        ▶ PLAY GAME
+      </button>
+
+      <button id="charactersBtn" class="menu-btn" type="button">
+        ♟ CHARACTERS
+      </button>
+
+      <button id="shopBtn" class="menu-btn" type="button">
+        ✦ SHOP
+      </button>
+
+      <button id="coinsBtn" class="menu-btn" type="button">
+        🪙 COINS
+      </button>
+
+      <button id="missionsBtn" class="menu-btn" type="button">
+        ★ DAILY MISSIONS
+      </button>
+    </div>
+
+    <p class="home-footer">
+      LOST VALLEY — THE ADVENTURE
+    </p>
+
+  </main>
+</section>
+
+<!-- LEVELS SCREEN -->
+<section id="levelsScreen" class="screen">
+
+  <header class="page-header">
+    <button class="backBtn" type="button">←</button>
+    <h2>SELECT LEVEL</h2>
+    <div class="header-coins">
+      🪙 <span id="levelCoins">0</span>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <p class="section-description">Choose your adventure.</p>
+
+    <div class="levels-grid">
+
+      <button class="level-btn unlocked" data-level="1" type="button">
+        <span class="level-number">01</span>
+        <span class="level-info">
+          <strong>GREEN VALLEY</strong>
+          <small>THE BEGINNING</small>
+        </span>
+        <span class="level-status">PLAY</span>
+      </button>
+
+      <button class="level-btn locked" data-level="2" type="button">
+        <span class="level-number">02</span>
+        <span class="level-info">
+          <strong>ANCIENT RUINS</strong>
+          <small>LOST CIVILIZATION</small>
+        </span>
+        <span class="level-status">🔒</span>
+      </button>
+
+      <button class="level-btn locked" data-level="3" type="button">
+        <span class="level-number">03</span>
+        <span class="level-info">
+          <strong>FROZEN MOUNTAIN</strong>
+          <small>THE ICE BOSS</small>
+        </span>
+        <span class="level-status">🔒</span>
+      </button>
+
+      <button class="level-btn locked" data-level="4" type="button">
+        <span class="level-number">04</span>
+        <span class="level-info">
+          <strong>SHADOW FOREST</strong>
+          <small>THE DARK GUARDIAN</small>
+        </span>
+        <span class="level-status">🔒</span>
+      </button>
+
+      <button class="level-btn locked" data-level="5" type="button">
+        <span class="level-number">05</span>
+        <span class="level-info">
+          <strong>DESERT KINGDOM</strong>
+          <small>THE LOST DESERT</small>
+        </span>
+        <span class="level-status">🔒</span>
+      </button>
+
+      <button class="level-btn locked" data-level="6" type="button">
+        <span class="level-number">06</span>
+        <span class="level-info">
+          <strong>VOLCANO PATH</strong>
+          <small>THE FIRE TRIAL</small>
+        </span>
+        <span class="level-status">🔒</span>
+      </button>
+
+      <button class="level-btn locked" data-level="7" type="button">
+        <span class="level-number">07</span>
+        <span class="level-info">
+          <strong>FINAL TRIAL</strong>
+          <small>THE LAST CHALLENGE</small>
+        </span>
+        <span class="level-status">🔒</span>
+      </button>
+
+    </div>
+  </main>
+</section>
+
+<!-- CHARACTERS SCREEN -->
+<section id="charactersScreen" class="screen">
+
+  <header class="page-header">
+    <button class="backBtn" type="button">←</button>
+    <h2>CHARACTERS</h2>
+    <div class="header-coins">
+      🪙 <span id="characterCoins">0</span>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <p class="section-description">
+      Choose your adventure character.
+    </p>
+
+    <div class="characters-list">
+
+      <article class="character-card selected"
+               data-character-card="0">
+
+        <div class="character-preview">
+          <div class="character-figure">🧍</div>
+        </div>
+
+        <h3>ADVENTURER</h3>
+        <p class="character-description">
+          Your original adventure character.
+        </p>
+
+        <span class="character-status" id="characterStatus0">
+          SELECTED
+        </span>
+
+        <button class="select-character-btn"
+                data-character="0" type="button">
+          SELECT
+        </button>
+      </article>
+
+      <article class="character-card"
+               data-character-card="1">
+
+        <div class="character-preview">
+          <div class="character-figure">🧑</div>
+        </div>
+
+        <h3>EXPLORER</h3>
+        <p class="character-description">
+          Unlock another adventure character.
+        </p>
+
+        <span class="character-status" id="characterStatus1">
+          LOCKED
+        </span>
+
+        <button class="ad-unlock-btn"
+                data-character="1" type="button">
+          WATCH AD TO UNLOCK
+        </button>
+      </article>
+
+    </div>
+  </main>
+</section>
+
+<!-- SHOP SCREEN -->
+<section id="shopScreen" class="screen">
+
+  <header class="page-header">
+    <button class="backBtn" type="button">←</button>
+    <h2>THE SHOP</h2>
+    <div class="header-coins">
+      🪙 <span id="shopCoins">0</span>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <h3 class="section-title">SKILLS</h3>
+
+    <div class="shop-list">
+
+      <article class="shop-card shop-item">
+        <div class="shop-icon">⚡</div>
+        <h3>TRIPLE BOOST</h3>
+        <p>Unlock a powerful triple boost skill.</p>
+        <strong>5,000 COINS</strong>
+        <button class="skill-buy-btn"
+                data-skill="tripleBoost" type="button">
+          UNLOCK
+        </button>
+      </article>
+
+      <article class="shop-card shop-item">
+        <div class="shop-icon">🛡️</div>
+        <h3>SHIELD</h3>
+        <p>Protect your character from danger.</p>
+        <strong>15,000 COINS</strong>
+        <button class="skill-buy-btn"
+                data-skill="shield" type="button">
+          UNLOCK
+        </button>
+      </article>
+
+    </div>
+
+    <h3 class="section-title">OUTFITS</h3>
+
+    <div class="shop-list">
+
+      <article class="shop-card shop-item">
+        <div class="shop-icon">👕</div>
+        <h3>GOLD OUTFIT</h3>
+        <p>Unlock a golden adventure outfit.</p>
+        <button class="outfit-ad-btn"
+                data-outfit="0" type="button">
+          WATCH AD TO UNLOCK
+        </button>
+      </article>
+
+      <article class="shop-card shop-item">
+        <div class="shop-icon">🥷</div>
+        <h3>SHADOW OUTFIT</h3>
+        <p>Unlock a mysterious dark outfit.</p>
+        <button class="outfit-ad-btn"
+                data-outfit="1" type="button">
+          WATCH AD TO UNLOCK
+        </button>
+      </article>
+
+      <article class="shop-card shop-item">
+        <div class="shop-icon">🏹</div>
+        <h3>HUNTER OUTFIT</h3>
+        <p>Unlock the hunter style.</p>
+        <button class="outfit-ad-btn"
+                data-outfit="2" type="button">
+          WATCH AD TO UNLOCK
+        </button>
+      </article>
+
+      <article class="shop-card shop-item">
+        <div class="shop-icon">👑</div>
+        <h3>ROYAL OUTFIT</h3>
+        <p>Unlock the royal adventure style.</p>
+        <button class="outfit-ad-btn"
+                data-outfit="3" type="button">
+          WATCH AD TO UNLOCK
+        </button>
+      </article>
+
+    </div>
+  </main>
+</section>
+
+<!-- COINS SCREEN -->
+<section id="coinsScreen" class="screen">
+
+  <header class="page-header">
+    <button class="backBtn" type="button">←</button>
+    <h2>COIN REWARDS</h2>
+    <div class="header-coins">
+      🪙 <span id="coinsBalance">0</span>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <div class="coins-intro">
+      <div class="big-coin">🪙</div>
+      <h3>GET MORE COINS</h3>
+      <p>Watch rewarded ads to collect game coins.</p>
+    </div>
+
+    <div class="coins-list">
+
+      <article class="coin-option">
+        <div class="deal-info">
+          <strong>1,000 COINS</strong>
+          <small>Rewarded ad</small>
+        </div>
+        <button class="coin-deal-btn"
+                data-coins="1000"
+                data-ads="1" type="button">
+          WATCH 1 AD
+        </button>
+      </article>
+
+      <article class="coin-option">
+        <div class="deal-info">
+          <strong>5,000 COINS</strong>
+          <small>Rewarded ads</small>
+        </div>
+        <button class="coin-deal-btn"
+                data-coins="5000"
+                data-ads="2" type="button">
+          WATCH 2 ADS
+        </button>
+      </article>
+
+      <article class="coin-option">
+        <div class="deal-info">
+          <strong>7,000 COINS</strong>
+          <small>Rewarded ads</small>
+        </div>
+        <button class="coin-deal-btn"
+                data-coins="7000"
+                data-ads="2" type="button">
+          WATCH 2 ADS
+        </button>
+      </article>
+
+      <article class="coin-option">
+        <div class="deal-info">
+          <strong>10,000 COINS</strong>
+          <small>Rewarded ads</small>
+        </div>
+        <button class="coin-deal-btn"
+                data-coins="10000"
+                data-ads="3" type="button">
+          WATCH 3 ADS
+        </button>
+      </article>
+
+    </div>
+
+    <p class="small-note">
+      Rewarded ads must be connected before rewards can be claimed.
+    </p>
+
+  </main>
+</section>
+
+<!-- DAILY MISSIONS SCREEN -->
+<section id="missionsScreen" class="screen">
+
+  <header class="page-header">
+    <button class="backBtn" type="button">←</button>
+    <h2>DAILY MISSIONS</h2>
+    <div class="header-coins">
+      🪙 <span id="missionCoins">0</span>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <div class="missions-intro">
+      <h3>DAILY CHALLENGES</h3>
+      <p>Complete missions and earn coins.</p>
+      <p id="missionResetTimer">
+        New missions every 24 hours
+      </p>
+    </div>
+
+    <div class="missions-list">
+
+      <article class="mission-item" data-mission="play">
+        <div class="mission-heading">
+          <span class="mission-icon">🎮</span>
+          <div>
+            <h3>PLAY THE GAME</h3>
+            <p>Complete one game session.</p>
+          </div>
+        </div>
+
+        <div class="mission-progress">
+          <div class="mission-progress-fill" id="progress-play"></div>
+        </div>
+
+        <div class="mission-footer">
+          <span id="mission-count-play">0 / 1</span>
+          <strong>100 COINS</strong>
+        </div>
+
+        <button class="mission-claim-btn"
+                data-mission-claim="play"
+                type="button" disabled>
+          WATCH AD TO CLAIM 100 COINS
+        </button>
+      </article>
+
+      <article class="mission-item" data-mission="collect">
+        <div class="mission-heading">
+          <span class="mission-icon">🪙</span>
+          <div>
+            <h3>COLLECT COINS</h3>
+            <p>Collect 20 coins during gameplay.</p>
+          </div>
+        </div>
+
+        <div class="mission-progress">
+          <div class="mission-progress-fill" id="progress-collect"></div>
+        </div>
+
+        <div class="mission-footer">
+          <span id="mission-count-collect">0 / 20</span>
+          <strong>100 COINS</strong>
+        </div>
+
+        <button class="mission-claim-btn"
+                data-mission-claim="collect"
+                type="button" disabled>
+          WATCH AD TO CLAIM 100 COINS
+        </button>
+      </article>
+
+      <article class="mission-item" data-mission="level">
+        <div class="mission-heading">
+          <span class="mission-icon">🏆</span>
+          <div>
+            <h3>COMPLETE A LEVEL</h3>
+            <p>Successfully complete one level.</p>
+          </div>
+        </div>
+
+        <div class="mission-progress">
+          <div class="mission-progress-fill" id="progress-level"></div>
+        </div>
+
+        <div class="mission-footer">
+          <span id="mission-count-level">0 / 1</span>
+          <strong>100 COINS</strong>
+        </div>
+
+        <button class="mission-claim-btn"
+                data-mission-claim="level"
+                type="button" disabled>
+          WATCH AD TO CLAIM 100 COINS
+        </button>
+      </article>
+
+      <article class="mission-item" data-mission="boss">
+        <div class="mission-heading">
+          <span class="mission-icon">⚔️</span>
+          <div>
+            <h3>DEFEAT A BOSS</h3>
+            <p>Defeat one boss in the adventure.</p>
+          </div>
+        </div>
+
+        <div class="mission-progress">
+          <div class="mission-progress-fill" id="progress-boss"></div>
+        </div>
+
+        <div class="mission-footer">
+          <span id="mission-count-boss">0 / 1</span>
+          <strong>100 COINS</strong>
+        </div>
+
+        <button class="mission-claim-btn"
+                data-mission-claim="boss"
+                type="button" disabled>
+          WATCH AD TO CLAIM 100 COINS
+        </button>
+      </article>
+
+    </div>
+  </main>
+</section>
+
+<!-- GAME SCREEN -->
+<section id="gameScreen" class="screen">
+
+  <div class="game-top-bar">
+    <div class="game-info">
+      <div class="game-hearts" id="gameHearts">
+        ❤️ ❤️ ❤️
+      </div>
+
+      <div class="game-coin-display">
+        🪙 <span id="gameCoins">0</span>
+      </div>
+
+      <div class="game-level-display">
+        LEVEL <span id="currentLevel">1</span>
+      </div>
+    </div>
+
+    <button id="pauseBtn" class="pause-btn" type="button">
+      Ⅱ
+    </button>
+  </div>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <div class="game-controls">
+    <div class="control-group">
+      <button id="leftBtn"
+              class="game-control-btn"
+              type="button"
+              aria-label="Move left">◀</button>
+
+      <button id="rightBtn"
+              class="game-control-btn"
+              type="button"
+              aria-label="Move right">▶</button>
+    </div>
+
+    <div class="control-group">
+      <button id="jumpBtn"
+              class="game-control-btn jump-btn"
+              type="button">↑</button>
+    </div>
+  </div>
+</section>
+
+<!-- PAUSE SCREEN -->
+<section id="pauseScreen" class="screen overlay-screen">
+  <div class="overlay-card">
+    <div class="overlay-icon">Ⅱ</div>
+    <h2>GAME PAUSED</h2>
+    <p>Your adventure is waiting.</p>
+
+    <button id="resumeBtn" type="button">RESUME GAME</button>
+    <button id="restartBtn" type="button">RESTART LEVEL</button>
+    <button id="pauseHomeBtn" type="button">MAIN MENU</button>
+  </div>
+</section>
+
+<!-- LOSS SCREEN -->
+<section id="lossScreen" class="screen overlay-screen">
+  <div class="overlay-card">
+    <div class="overlay-icon">💔</div>
+    <h2>GAME OVER</h2>
+
+    <p id="lossMessage">
+      Your adventure is not over. Try again!
+    </p>
+
+    <div class="result-info">
+      <p>LEVEL: <span id="lossLevel">1</span></p>
+      <p>COINS: <span id="lossCoins">0</span></p>
+    </div>
+
+<button id="retryBtn" type="button">TRY AGAIN</button>
+
+<button id="skipLevelAdBtn" class="skip-ad-btn" type="button">
+  WATCH AD TO SKIP LEVEL
+</button>
+
+<button id="lossHomeBtn" type="button">MAIN MENU</button>
+      </div>
+</section>
+<!-- WIN SCREEN -->
+<section id="winScreen" class="screen overlay-screen">
+
+  <div class="overlay-card win-card">
+
+    <!-- VICTORY DECORATIONS -->
+    <div class="win-decoration">
+      <span>⭐</span>
+      <span>✨</span>
+      <span>🏆</span>
+      <span>✨</span>
+      <span>⭐</span>
+    </div>
+
+    <div class="overlay-icon">🏆</div>
+
+    <h2>LEVEL COMPLETED!</h2>
+
+    <p id="winMessage">
+      Excellent adventure!
+    </p>
+
+    <div class="win-celebration">
+      🎉 ⭐ 🥇 ⭐ 🎉
+    </div>
+
+    <div class="result-info">
+      <p>LEVEL: <span id="winLevel">1</span></p>
+      <p>COINS EARNED: <span id="winCoins">0</span></p>
+    </div>
+
+    <button id="nextLevelBtn" type="button">
+      NEXT LEVEL
+    </button>
+
+    <button id="winRestartBtn" type="button">
+      RESTART
+    </button>
+
+    <button id="winHomeBtn" type="button">
+      MAIN MENU
+    </button>
+
+  </div>
+
+</section>
+
+<!-- MESSAGE POPUP -->
+<div id="messagePopup"
+     class="message-popup"
+     role="status"
+     aria-live="polite">
+</div>
+
+<!-- GAME JAVASCRIPT -->
+<script src="game.js"></script>
+
+</body>
+</html>
