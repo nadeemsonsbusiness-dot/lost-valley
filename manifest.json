@@ -1,0 +1,19 @@
+{
+  "name": "LOST VALLEY - THE ADVENTURE",
+  "short_name": "LOST VALLEY",
+  "description": "An Adventure Game by NADEEM & SONS",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#102A25",
+  "theme_color": "#102A25",
+  "icons": [
+    {
+      "src": "images/lost-valley-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
